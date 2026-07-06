@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skaoi — Georgia Ski Hub
 
-## Getting Started
+A bilingual (English / Georgian) web app for Georgia's four great ski resorts —
+**Gudauri, Bakuriani, Goderdzi and Mestia** — rebuilt from a 2022 static
+template into a modern Next.js application.
 
-First, run the development server:
+> This is a full rebuild of the original `Skaoi/` static site (Bootstrap +
+> jQuery) into a data-driven, live, bilingual product.
+
+## Features
+
+- **🌨️ Live conditions** — real weather (temperature, wind, snowfall, 6-day
+  forecast) pulled live from the free [Open-Meteo](https://open-meteo.com) API
+  per resort, combined with a deterministic lift/piste operations model.
+- **🗺️ Interactive trail map** — a procedurally generated SVG piste map per
+  resort; runs coloured by difficulty, closed runs dashed, hover/tap-linked to
+  a run list.
+- **🎟️ Trip planner** — a multi-step booking flow (dates → resort → passes &
+  gear → review) with live price calculation.
+- **⚖️ Compare** — a side-by-side table of all four resorts (elevation,
+  vertical, pistes, terrain mix, price, season, distance).
+- **🏆 World Cup** — the 2023 FIS World Championships and event history, with a
+  discipline filter.
+- **🌐 Bilingual** — full English + Georgian via `next-intl`, with authentic
+  Georgian content and a `Noto Sans Georgian` type stack.
+
+## Tech
+
+- Next.js 16 (App Router) · React 19 · TypeScript
+- Tailwind CSS v4 (CSS-first `@theme` tokens)
+- `next-intl` v4 for i18n routing (`/en`, `/ka`)
+- Open-Meteo for live weather (no API key required)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000  → redirects to /en
+npm run build    # production build
+npm run start    # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Architecture notes (Next.js 16)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **`src/proxy.ts`** — Next 16 renamed the `middleware` convention to `proxy`;
+  the `next-intl` request handler lives here.
+- **Async params** — `params` / `searchParams` are Promises in Next 16 and are
+  awaited in every layout and page.
+- **Data layer** — `src/data/` holds typed, bilingual resort/event content;
+  `src/lib/` holds the weather fetch (`weather.ts`), the operations model
+  (`conditions.ts`) and derived helpers. Weather is cached with ISR
+  (`revalidate: 900`).
+- **Content vs. UI strings** — UI chrome lives in `messages/{en,ka}.json`;
+  domain content is co-located with the data as `{ en, ka }` objects and
+  selected via `pick()`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Resort photos are reused from the original project.

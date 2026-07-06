@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Enables `light:` utilities that apply only under the .light theme. */
+@custom-variant light (&:where(.light, .light *));
+
+/* ------------------------------------------------------------------ *
+ * Skaoi design system — dark (default) + light themes via semantic
+ * tokens. Utilities like `bg-bg`, `bg-surface`, `text-fg`, `text-muted`,
+ * `border-line` resolve to the active theme. Brand + difficulty colours
+ * are shared across themes.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Fonts (injected by next/font in the layout) */
+  --font-sans: var(--font-inter), var(--font-noto-georgian), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-noto-georgian), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* Brand — glacier blue (shared) */
+  --color-brand-50: #eff9ff;
+  --color-brand-100: #daf1ff;
+  --color-brand-200: #bde8ff;
+  --color-brand-300: #8fdaff;
+  --color-brand-400: #58c4ff;
+  --color-brand-500: #34a9f5;
+  --color-brand-600: #1e8ae2;
+  --color-brand-700: #1a6fc4;
+  --color-brand-800: #1b5c9f;
+  --color-brand-900: #1c4e7d;
+  --color-brand-950: #16314e;
+
+  /* Deep alpine night — kept for on-media overlays + brand-button text */
+  --color-night-950: #060a14;
+  --color-night-900: #0a1120;
+  --color-night-800: #0f192e;
+  --color-night-700: #16233d;
+  --color-night-600: #1e2f4d;
+
+  /* Piste difficulty (international ski colour code, shared) */
+  --color-run-green: #34c759;
+  --color-run-blue: #2f6fed;
+  --color-run-red: #ef4444;
+  --color-run-black: #cbd5e1;
+
+  /* Semantic tokens — DEFAULT = dark */
+  --color-bg: #060a14;
+  --color-surface: #0f192e;
+  --color-surface-2: #16233d;
+  --color-fg: #e7eef8;
+  --color-muted: #97a6bd;
+  --color-subtle: #6b7a92;
+  --color-line: rgba(255, 255, 255, 0.1);
+
+  /* Motion */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
+/* Scene + surface tokens — dark defaults */
+:root {
+  color-scheme: dark;
+  --glass: color-mix(in oklab, var(--color-surface) 72%, transparent);
+  --glass-strong: color-mix(in oklab, var(--color-surface) 90%, transparent);
+  --glow-a: rgba(52, 169, 245, 0.16);
+  --glow-b: rgba(88, 196, 255, 0.1);
+  /* hero + trail-map scene */
+  --sky-1: #0a1526;
+  --sky-2: #0c1a30;
+  --sky-3: #0a1424;
+  --scene-glow: rgba(88, 196, 255, 0.42);
+  --celest: #bfe3ff;
+  --mtn-back: #274a72;
+  --mtn-mid: #1b3253;
+  --mtn-front: #122237;
+  --mtn-snow: #eaf4ff;
+  --star: #dbeafe;
+  --map-land: #16233d;
+  --map-land-line: rgba(143, 218, 255, 0.25);
+}
+
+/* Light theme overrides — bluebird day */
+:root.light {
+  color-scheme: light;
+  /* expert-run colour must be dark on a light background */
+  --color-run-black: #334155;
+  --color-bg: #e9f1fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef4fc;
+  --color-fg: #0d1b2f;
+  --color-muted: #4a5a72;
+  --color-subtle: #75859e;
+  --color-line: rgba(13, 27, 47, 0.12);
+  --glass: color-mix(in oklab, #ffffff 72%, transparent);
+  --glass-strong: color-mix(in oklab, #ffffff 90%, transparent);
+  --glow-a: rgba(52, 169, 245, 0.12);
+  --glow-b: rgba(88, 196, 255, 0.08);
+  --sky-1: #d3e6fb;
+  --sky-2: #c1dbf6;
+  --sky-3: #e2eefb;
+  --scene-glow: rgba(56, 169, 245, 0.28);
+  --celest: #fff3bf;
+  --mtn-back: #b7d0ec;
+  --mtn-mid: #9cbce3;
+  --mtn-front: #7ba4d4;
+  --mtn-snow: #ffffff;
+  --star: #8fb0d6;
+  --map-land: #d3e2f3;
+  --map-land-line: rgba(30, 138, 226, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, var(--glow-b), transparent 55%);
+  background-attachment: fixed;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-line);
+}
+@utility glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--color-line);
+}
+@utility text-gradient {
+  background: linear-gradient(180deg, var(--color-fg) 0%, var(--color-brand-400) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection {
+  background: var(--color-brand-500);
+  color: #04121f;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
 }
